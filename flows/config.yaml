@@ -1,0 +1,5 @@
+# Maestro workspace config: run everything under flows/ except reusable subflows.
+flows:
+  - "settings/*"
+executionOrder:
+  continueOnFailure: true
