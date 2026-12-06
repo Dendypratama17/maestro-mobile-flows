@@ -1,0 +1,10 @@
+# Reusable: cold-start the Settings app on its home screen.
+appId: com.android.settings
+---
+- launchApp:
+    appId: com.android.settings
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "com.android.settings:id/search_action_bar"
+    timeout: 15000
