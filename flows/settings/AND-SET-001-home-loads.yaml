@@ -1,0 +1,18 @@
+# AND-SET-001  Settings home loads with its search bar and category list
+# Labels come from env so the same flow runs on any device locale:
+#   maestro test -e ABOUT_LABEL="Tentang.*" flows/
+appId: com.android.settings
+tags: [smoke]
+env:
+  NETWORK_LABEL: "Network & internet"
+  ABOUT_LABEL: "About (phone|emulated device)"
+---
+- runFlow: ../subflows/open-settings.yaml
+- assertVisible:
+    id: "com.android.settings:id/search_bar_title"
+- assertVisible: ${NETWORK_LABEL}
+- scrollUntilVisible:
+    element: ${ABOUT_LABEL}
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: evidence/AND-SET-001-home

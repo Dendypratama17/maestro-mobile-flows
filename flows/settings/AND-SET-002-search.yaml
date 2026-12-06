@@ -1,0 +1,19 @@
+# AND-SET-002  Settings search finds the Dark theme page and opens it
+appId: com.android.settings
+tags: [smoke, search]
+env:
+  QUERY: "Dark theme"
+---
+- runFlow: ../subflows/open-settings.yaml
+- tapOn:
+    id: "com.android.settings:id/search_action_bar"
+- inputText: ${QUERY}
+- extendedWaitUntil:
+    visible: ${QUERY}
+    timeout: 10000
+- tapOn:
+    text: ${QUERY}
+    index: 1
+- assertVisible:
+    id: "android:id/switch_widget"
+- takeScreenshot: evidence/AND-SET-002-search

@@ -1,0 +1,21 @@
+# AND-SET-004  About screen shows the Android version and build number
+appId: com.android.settings
+tags: [regression]
+env:
+  ABOUT_LABEL: "About (phone|emulated device)"
+  VERSION_LABEL: "Android version"
+  BUILD_LABEL: "Build number"
+---
+- runFlow: ../subflows/open-settings.yaml
+- scrollUntilVisible:
+    element: ${ABOUT_LABEL}
+    direction: DOWN
+    timeout: 20000
+- tapOn: ${ABOUT_LABEL}
+- scrollUntilVisible:
+    element: ${VERSION_LABEL}
+    direction: DOWN
+- scrollUntilVisible:
+    element: ${BUILD_LABEL}
+    direction: DOWN
+- takeScreenshot: evidence/AND-SET-004-about

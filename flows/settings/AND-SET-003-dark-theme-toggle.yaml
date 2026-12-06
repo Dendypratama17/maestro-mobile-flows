@@ -1,0 +1,28 @@
+# AND-SET-003  Dark theme switch turns on and is restored to off
+# Precondition: dark theme is off. The flow leaves the device as it found it.
+appId: com.android.settings
+tags: [regression, state]
+env:
+  QUERY: "Dark theme"
+---
+- runFlow: ../subflows/open-settings.yaml
+- tapOn:
+    id: "com.android.settings:id/search_action_bar"
+- inputText: ${QUERY}
+- tapOn:
+    text: ${QUERY}
+    index: 1
+- assertVisible:
+    id: "android:id/switch_widget"
+    checked: false
+- tapOn:
+    id: "android:id/switch_widget"
+- assertVisible:
+    id: "android:id/switch_widget"
+    checked: true
+- takeScreenshot: evidence/AND-SET-003-dark-on
+- tapOn:
+    id: "android:id/switch_widget"
+- assertVisible:
+    id: "android:id/switch_widget"
+    checked: false
